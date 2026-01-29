@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Inspect",
+  "version": "0.1.0",
+  "description": "Visual coding agent — select elements and send to Inspect",
+  "permissions": ["activeTab", "storage"],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "side_panel": {
+    "default_path": "sidebar.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/dom-capture.js"]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+name = "inspect-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ---------------------------------------------------------------------------
+# Durable Objects
+# ---------------------------------------------------------------------------
+[durable_objects]
+bindings = [
+  { name = "SESSION_AGENT", class_name = "SessionAgent" },
+  { name = "EVENT_BUS", class_name = "EventBus" },
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SessionAgent", "EventBus"]
+
+# ---------------------------------------------------------------------------
+# D1 Database — session metadata, messages, user records
+# ---------------------------------------------------------------------------
+# Create with:  wrangler d1 create inspect-db
+# Then paste the database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "inspect-db"
+database_id = ""
+
+# ---------------------------------------------------------------------------
+# R2 Bucket — artifacts, screenshots, logs
+# ---------------------------------------------------------------------------
+# Create with:  wrangler r2 bucket create inspect-artifacts
+[[r2_buckets]]
+binding = "ARTIFACTS"
+bucket_name = "inspect-artifacts"
+
+# ---------------------------------------------------------------------------
+# Non-secret environment variables
+# ---------------------------------------------------------------------------
+[vars]
+MODAL_API_URL = ""
+GITHUB_CLIENT_ID = ""
+
+# ---------------------------------------------------------------------------
+# Secrets — do NOT put values here. Set via CLI:
+#
+#   wrangler secret put GITHUB_CLIENT_SECRET
+#   wrangler secret put ANTHROPIC_API_KEY
+#
+# These are available at runtime as env.GITHUB_CLIENT_SECRET, etc.
+# ---------------------------------------------------------------------------

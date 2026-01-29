@@ -1,0 +1,1 @@
+// usePrompt — Prompt submission hook

@@ -1,0 +1,14 @@
+# Modal backend dependencies
+# Install with: pip install -r requirements.txt
+
+# Modal SDK — sandbox orchestration, cron jobs, volumes, tunnels
+modal>=0.64.0
+
+# GitHub API client — repo access, PR creation
+PyGithub>=2.1.0
+
+# HTTP client
+requests>=2.31.0
+
+# OpenCode agent server — runs inside sandboxes
+opencode-server
